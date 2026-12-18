@@ -100,7 +100,7 @@ uint32_t signal_energy_nodc(const c16_t *input, uint32_t length)
     const simde__m512i tmp = simde_mm512_madd_epi16(in, in);
     acc512 = simde_mm512_add_ps(acc512, simde_mm512_cvtepi32_ps(tmp));
   }
-  acc = simde_mm512_reduce_add_ps(acc512);
+  acc = _mm512_reduce_add_ps(acc512); // native, as in signal_energy_prb_sum(): SIMDe has no reduce_add_ps
 #endif
   // likely the number of samples is a multiple of 16
   if (i != length) {
